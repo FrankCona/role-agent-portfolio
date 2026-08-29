@@ -62,8 +62,18 @@ def main():
 
     profile = slugify(f"{company}-{role}")
     if profile in existing_profiles():
-        print(f"ERROR: profile '{profile}' already exists")
-        sys.exit(1)
+        # Customer pasted a JD for a role that already has an agent (e.g. from
+        # a previous build). Their pasted JD is the source of truth - delete the
+        # old agent and rebuild fresh so repeated builds work with no rename.
+        print(f"[0/6] Profile '{profile}' exists - rebuilding fresh from your JD")
+        confirm = subprocess.run(
+            f"cd /root/.hermes && echo {profile} | {HERMES} profile delete {profile}",
+            shell=True, capture_output=True, text=True
+        )
+        if confirm.returncode != 0 or os.path.isdir(os.path.join(PROFILES_DIR, profile)):
+            print(f"ERROR: could not remove existing profile '{profile}': {confirm.stdout} {confirm.stderr}")
+            sys.exit(1)
+
 
     # Find next free API port
     port = BASE_PORT
