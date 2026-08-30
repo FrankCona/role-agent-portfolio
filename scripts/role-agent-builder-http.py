@@ -26,6 +26,15 @@ BUILDER = "/root/role-agent-builder.py"
 ACCESS_KEY = os.environ.get("BUILDER_ACCESS_KEY", "dhbuild2026")
 HOST = "127.0.0.1"
 PORT = 8659
+# Mirrors the builder's RESEARCH_DIR — optional company research files
+# keyed by <company>-<role>.md (slugified). ADDED 2026-08-30.
+RESEARCH_DIR = "/root/role-agent-research"
+
+
+def slugify(name):
+    import re
+    s = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+    return s[:32] or "role-agent"
 
 PAGE = """<!DOCTYPE html>
 <html lang="en">
@@ -33,39 +42,58 @@ PAGE = """<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Role Agent Builder — Live Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; }
-  body { background:#0f172a; color:#e2e8f0; min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:32px 16px; }
-  h1 { font-size:22px; margin-bottom:8px; }
-  .sub { color:#94a3b8; font-size:13px; margin-bottom:28px; text-align:center; max-width:640px; }
-  .card { background:#1e293b; border:1px solid #334155; border-radius:14px; padding:24px; width:100%; max-width:720px; }
-  label { display:block; font-size:12px; color:#94a3b8; margin:14px 0 6px; font-weight:600; }
-  input, textarea { width:100%; padding:10px 14px; border-radius:8px; border:1px solid #334155; background:#0f172a; color:#e2e8f0; font-size:14px; outline:none; }
-  input:focus, textarea:focus { border-color:#38bdf8; }
-  textarea { min-height:180px; resize:vertical; font-family:ui-monospace,monospace; font-size:12px; line-height:1.5; }
-  button { margin-top:18px; padding:12px 24px; border-radius:10px; border:none; background:#38bdf8; color:#0f172a; font-weight:700; font-size:15px; cursor:pointer; width:100%; }
-  button:disabled { opacity:.5; cursor:not-allowed; }
-  #status { margin-top:18px; padding:14px; border-radius:10px; background:#0f172a; border:1px solid #334155; font-family:ui-monospace,monospace; font-size:12px; white-space:pre-wrap; display:none; line-height:1.6; }
-  .ok { border-color:#2dd4bf !important; color:#5eead4; }
-  .err { border-color:#f87171 !important; color:#fca5a5; }
-  .steps { color:#7dd3fc; }
-  .back { margin-top:24px; color:#94a3b8; font-size:12px; }
-  .back a { color:#38bdf8; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#141210; color:#ede7da; font-family:'Space Grotesk',sans-serif; min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:0 24px 40px; }
+  .masthead { width:100%; max-width:880px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:22px 0; border-bottom:1px solid #3a352e; margin-bottom:44px; }
+  .masthead .wordmark { font-size:13px; letter-spacing:0.14em; text-transform:uppercase; font-weight:500; color:#ede7da; }
+  .masthead .center-seal { font-family:'Newsreader',serif; font-size:15px; font-style:italic; text-align:center; color:#a89f90; }
+  .masthead .side { justify-self:end; font-size:12px; letter-spacing:0.06em; color:#8a8375; }
+  .masthead .side a { color:inherit; text-underline-offset:3px; }
+  h1 { font-family:'Newsreader',serif; font-weight:500; font-size:40px; line-height:1.05; letter-spacing:-0.01em; margin-bottom:14px; text-align:center; color:#ede7da; }
+  .sub { color:#b3ab9c; font-size:14.5px; margin-bottom:36px; text-align:center; max-width:560px; line-height:1.6; }
+  form.entry { width:100%; max-width:640px; }
+  label { display:block; font-size:11px; letter-spacing:0.22em; text-transform:uppercase; color:#8a8375; margin:26px 0 8px; }
+  input, textarea { width:100%; padding:10px 2px; background:none; border:0; border-bottom:1px solid #ede7da; color:#ede7da; font-size:15px; outline:none; font-family:'Space Grotesk',sans-serif; }
+  input:focus, textarea:focus { border-bottom-color:#c96a4a; }
+  input::placeholder, textarea::placeholder { color:#6e685b; }
+  textarea { min-height:170px; resize:vertical; border:1px solid #4a443a; padding:12px; line-height:1.55; font-size:13.5px; }
+  button#build { margin-top:30px; padding:14px 34px; border:0; background:#ede7da; color:#141210; font-family:'Space Grotesk',sans-serif; font-size:13px; letter-spacing:0.12em; text-transform:uppercase; cursor:pointer; width:auto; }
+  button#build:hover { background:#c96a4a; color:#141210; }
+  button#build:disabled { opacity:.4; cursor:wait; }
+  #status { margin-top:28px; padding:18px 0; border-top:1px solid #4a443a; font-size:13px; line-height:1.7; display:none; }
+  #status.ok { border-top-color:#ede7da; }
+  #status.err { border-top-color:#c96a4a; color:#c96a4a; }
+  .back { margin-top:36px; color:#8a8375; font-size:12.5px; }
+  .back a { color:#ede7da; text-underline-offset:3px; }
+  @media (max-width:720px) {
+    .masthead { grid-template-columns:1fr; gap:6px; margin-bottom:32px; }
+    .masthead .side { display:none; }
+    h1 { font-size:32px; }
+  }
 </style>
 </head>
 <body>
-  <h1>⚙️ Role Agent Builder — Live Demo</h1>
-  <div class="sub">This is the infrastructure Frank Cona built: paste any job description and it assembles a complete, working role agent — identity, response rules, company context, API server, live chat. Built for the AI Systems &amp; Automation Specialist application at Darkhorse Tech.</div>
-  <div class="card">
+  <div class="masthead">
+    <div class="wordmark">Role Agent Builder</div>
+    <div class="center-seal">an agent, building agents</div>
+    <div class="side">by Frank&nbsp;Cona</div>
+  </div>
+  <h1>Do not hire me for the role.<br>Hire me to build the system that replaces it.</h1>
+  <div class="sub">That's not a joke — it's the strategy. This is the infrastructure Frank Cona built: paste any job description and the same system that made this page assembles a complete, working role agent — identity, response rules, company context, live chat — in under a minute. The agent that builds agents, live.</div>
+  <form class="entry" onsubmit="event.preventDefault(); build();">
     <label>Company name</label>
     <input id="company" placeholder="e.g. Darkhorse Tech" value="Darkhorse Tech">
     <label>Role name</label>
     <input id="role" placeholder="e.g. Dental IT Support Specialist">
     <label>Job description (paste it)</label>
     <textarea id="jd" placeholder="Paste the full job description here..."></textarea>
-    <button id="build" onclick="build()">Build My Role Agent →</button>
+    <button id="build" onclick="build()">Build my role agent →</button>
     <div id="status"></div>
-  </div>
+  </form>
   <div class="back"><a href="/">← Back to the Darkhorse role agent demo</a></div>
 
 <script>
@@ -89,10 +117,34 @@ async function build() {
     const data = await res.json();
     if (data.status === 'ok') {
       status.className = 'ok';
-      status.textContent = '✅ ROLE AGENT BUILT AND LIVE!\\n\\n' + JSON.stringify(data, null, 2);
+      // Clean customer success — no JSON dump. Big headline + one obvious button.
+      const url = data.customer_url || '';
+      status.innerHTML = '';
+      const head = document.createElement('div');
+      head.style.cssText = "font-family:'Newsreader',serif;font-size:26px;font-weight:600;color:#ede7da;margin-bottom:10px;";
+      head.textContent = '✅ Your role agent is LIVE!';
+      status.appendChild(head);
+      const sub = document.createElement('div');
+      sub.style.cssText = 'color:#b3ab9c;font-size:13.5px;margin-bottom:18px;';
+      sub.textContent = 'Built from the job description you provided.';
+      status.appendChild(sub);
+      if (url) {
+        const btn = document.createElement('a');
+        btn.href = url;
+        btn.target = '_blank';
+        btn.style.cssText = 'display:inline-block;background:#ede7da;color:#141210;font-family:"Space Grotesk",sans-serif;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;font-weight:500;padding:14px 28px;text-decoration:none;';
+        btn.textContent = 'Start chatting with your agent →';
+        status.appendChild(btn);
+        const hint = document.createElement('div');
+        hint.style.cssText = 'color:#8a8375;font-size:11.5px;margin-top:12px;';
+        hint.textContent = 'Opens in a new tab — bookmark it, it stays live.';
+        status.appendChild(hint);
+      } else {
+        status.textContent = 'Agent built but no URL returned.';
+      }
     } else {
       status.className = 'err';
-      status.textContent = '⚠️ ' + (data.error || JSON.stringify(data, null, 2));
+      status.textContent = '⚠️ ' + (data.error || 'Build failed. Please try again.');
     }
   } catch (e) {
     status.className = 'err';
@@ -140,6 +192,7 @@ class Handler(BaseHTTPRequestHandler):
         company = (payload.get("company") or "").strip()
         role = (payload.get("role") or "").strip()
         jd_text = (payload.get("jd_text") or "").strip()
+        company_research = (payload.get("company_research") or "").strip()  # OPTIONAL (ADDED 2026-08-30)
 
         if not company or not role or not jd_text:
             self._json({"status": "error", "error": "company, role, jd_text required"}, 400)
@@ -148,14 +201,31 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"status": "error", "error": "JD too long (max 12000 chars)"}, 400)
             return
 
+        # OPTIONAL: persist company research to RESEARCH_DIR/<profile>.md so the
+        # builder's SOUL assembly injects it. Pure addition — absent research
+        # leaves the existing build path byte-identical. (ADDED 2026-08-30)
+        research_path = None
+        if company_research:
+            try:
+                os.makedirs(RESEARCH_DIR, exist_ok=True)
+                research_path = os.path.join(RESEARCH_DIR, f"{slugify(company + '-' + role)}.md")
+                with open(research_path, "w") as f:
+                    f.write(company_research)
+            except Exception as e:
+                self._json({"status": "error", "error": f"could not save research: {e}"}, 500)
+                return
+
         # Write JD to temp file and call the builder
         with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False) as f:
             f.write(jd_text)
             jd_path = f.name
 
         try:
+            cmd = ["python3", BUILDER, role, company, jd_path]
+            if research_path:
+                cmd.append(research_path)
             proc = subprocess.run(
-                ["python3", BUILDER, role, company, jd_path],
+                cmd,
                 capture_output=True, text=True, timeout=120
             )
             # The builder prints several JSON-ish lines; the FINAL result is

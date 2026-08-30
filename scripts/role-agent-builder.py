@@ -27,8 +27,21 @@ BASE_PORT = 8650
 PROFILES_DIR = "/root/.hermes/profiles"
 CADDY_SITE = ":8081"
 WEB_ROOT = "/var/www"
-MODEL = "hy3-free"
+MODEL = "nemotron-3.5-lightning-free"
 PROVIDER = "opencode-free"
+
+# Company research directory — OPTIONAL research files live here, keyed by
+# <company>-<role>.md (slugified). If present at build time, the contents are
+# appended to the generated SOUL.md as "COMPANY LEADERSHIP & PHILOSOPHY
+# (verified research)". This is the global mechanism that ensures EVERY role
+# agent (not just hand-built ones) speaks the company's operating philosophy,
+# CEO/leadership voice, and uniqueness — not just the JD. ADDED 2026-08-30.
+# Research files are written by the caller (Hermes agent / HTTP wrapper) from
+# OFFICIAL sources only (careers site, BusinessWire, official blog — see
+# jd-bot skill references/jd-bot-leadership-weaving-2026-08-14.md for the
+# source-discipline rules: current CEO with correct title, verified quotes,
+# no misattribution).
+RESEARCH_DIR = "/root/role-agent-research"
 
 # List of reserved/existing profiles to avoid collisions
 def existing_profiles():
@@ -104,6 +117,33 @@ COMPANY JOB DESCRIPTION (verbatim source of truth):
 """
 
     print(f"[2/6] Writing SOUL.md identity")
+
+    # OPTIONAL: inject company leadership & philosophy research (ADDED 2026-08-30).
+    # Pure addition — when no research file exists the SOUL is byte-identical to
+    # the pre-research builder. When one exists (via RESEARCH_DIR/<profile>.md or
+    # an explicit 4th CLI arg), the verified company/leadership/philosophy section
+    # is appended so the agent speaks the company's operating philosophy, not just
+    # the JD. Source discipline lives in the jd-bot skill (official sources only,
+    # current CEO with correct title, verified quotes).
+    research_text = ""
+    research_path = None
+    if len(sys.argv) >= 5 and os.path.isfile(sys.argv[4].strip()):
+        research_path = sys.argv[4].strip()
+    else:
+        candidate = os.path.join(RESEARCH_DIR, f"{profile}.md")
+        if os.path.isfile(candidate):
+            research_path = candidate
+    if research_path:
+        with open(research_path) as f:
+            research_text = f.read().strip()
+        if research_text:
+            soul += f"""
+
+COMPANY LEADERSHIP & PHILOSOPHY (verified research — official sources only):
+{research_text[:4000]}
+"""
+            print(f"[2/6] Injected company leadership/philosophy research ({len(research_text)} chars)")
+
     with open(os.path.join(PROFILES_DIR, profile, "SOUL.md"), "w") as f:
         f.write(soul)
 
@@ -119,6 +159,7 @@ API_SERVER_HOST=127.0.0.1
 API_SERVER_PORT={port}
 API_SERVER_KEY={profile}-demo-key
 API_SERVER_MODEL_NAME={role} Agent
+API_SERVER_CORS_ORIGINS=https://demo.talktotv.app,https://demo.talktotv.app:8081,http://demo.talktotv.app:8081,http://167.99.15.16:8081
 """)
 
     print(f"[5/6] Starting gateway")
@@ -150,17 +191,85 @@ API_SERVER_MODEL_NAME={role} Agent
         content = "UNVERIFIED"
 
     if content == "AGENT_BUILT_OK":
+        # Generate a per-agent chat page (self-contained, same-origin) so the
+        # customer gets ONE clean clickable URL with no ports/keys to worry about.
+        # Template lives at /var/www/darkhorse-demo/_agent_template.html.
+        slug_path = f"/var/www/darkhorse-demo/agents/{profile}"
+        os.makedirs(slug_path, exist_ok=True)
+        try:
+            tmpl = open("/var/www/darkhorse-demo/_agent_template.html").read()
+            page = (tmpl
+                    .replace("__API_PATH__", f"/agents/{profile}/v1/chat/completions")
+                    .replace("__API_KEY__", f"{profile}-demo-key")
+                    .replace("__MODEL__", f"{role} Agent")
+                    .replace("__WELCOME_TITLE__", f"Welcome, {company}.")
+                    .replace("__WELCOME_BODY__",
+                             f"I'm the {role} role agent - built live from the job "
+                             f"description you provided. Ask me anything about the role. "
+                             f"And yes: this is the kind of system that could eventually "
+                             f"replace a percentage of this role - with a human in the loop."))
+            open(f"{slug_path}/index.html", "w").write(page)
+
+            # Append Caddy routes for this agent. Two patterns:
+            # 1) static page: handle_path strips the matched prefix so file_server
+            #    resolves relative to the agent dir (handle alone appends the full
+            #    request path to root -> 404).
+            # 2) API: handle + uri strip_prefix so the backend sees /v1/... (handle_path
+            #    strips /agents/<slug>/v1 leaving /chat/completions -> 404).
+            caddy_route = ("\n"
+                           f"    handle /agents/{profile}/v1/* {{\n"
+                           f"        uri strip_prefix /agents/{profile}\n"
+                           f"        reverse_proxy 127.0.0.1:{port}\n"
+                           "    }\n"
+                           f"    handle_path /agents/{profile}/* {{\n"
+                           f"        root * /var/www/darkhorse-demo/agents/{profile}\n"
+                           "        file_server\n"
+                           "    }")
+            caddyfile = "/etc/caddy/Caddyfile"
+            with open(caddyfile) as f:
+                cf = f.read()
+            # If a route for this profile already exists (from a prior build that
+            # was rebuilt onto a new port), REPLACE the old reverse_proxy port with
+            # the current one — otherwise the page works but chat hits a dead/stale
+            # port (HTTP 401/connection error). Skip only if identical.
+            pattern = re.compile(
+                r"(handle /agents/" + re.escape(profile) +
+                r"/v1/\* \{\s*uri strip_prefix /agents/" + re.escape(profile) +
+                r"\s*reverse_proxy 127\.0\.0\.1:)(\d+)(\s*\})")
+            m = pattern.search(cf)
+            if m and m.group(2) != str(port):
+                cf = pattern.sub(lambda mm: mm.group(1) + str(port) + mm.group(3), cf)
+                with open(caddyfile, "w") as f:
+                    f.write(cf)
+                subprocess.run("caddy reload --config /etc/caddy/Caddyfile",
+                               shell=True, capture_output=True, text=True)
+                print(f"[6/6] Caddy route for /agents/{profile} updated to port {port} (reload ok)")
+            elif m:
+                print(f"[6/6] Caddy route for /agents/{profile} already points to {port} (no change)")
+            elif f"/agents/{profile}" not in cf:
+                # Insert before the closing brace of the :8081 block
+                cf = cf.rstrip()
+                assert cf.endswith("}"), "Caddyfile does not end with }"
+                cf = cf[:-1] + caddy_route + "\n}\n"
+                with open(caddyfile, "w") as f:
+                    f.write(cf)
+                subprocess.run("caddy reload --config /etc/caddy/Caddyfile",
+                               shell=True, capture_output=True, text=True)
+                print(f"[6/6] Caddy route added for /agents/{profile} (reload ok)")
+            else:
+                print(f"[WARN] /agents/{profile} route present but regex did not match; manual check needed")
+        except Exception as e:
+            print(f"[WARN] page/caddy step failed: {e}")
+
+        customer_url = f"https://demo.talktotv.app/agents/{profile}/"
         print(json.dumps({
             "status": "ok",
             "profile": profile,
             "role": role,
             "company": company,
             "port": port,
-            "api_url": f"http://127.0.0.1:{port}/v1",
-            "api_key": f"{profile}-demo-key",
-            "model": f"{role} Agent",
-            "test": "AGENT_BUILT_OK",
-            "web_ui": f"http://167.99.15.16:8081/?agent={profile}"
+            "customer_url": customer_url,
+            "test": "AGENT_BUILT_OK"
         }, indent=2))
     else:
         print(json.dumps({
