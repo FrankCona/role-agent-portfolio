@@ -27,7 +27,7 @@ BASE_PORT = 8650
 PROFILES_DIR = "/root/.hermes/profiles"
 CADDY_SITE = ":8081"
 WEB_ROOT = "/var/www"
-MODEL = "nemotron-3.5-lightning-free"
+MODEL = "laguna-s-2.1-free"
 PROVIDER = "opencode-free"
 
 # Company research directory — OPTIONAL research files live here, keyed by
@@ -111,6 +111,7 @@ CORE RULES:
 3. DOCUMENTATION DEFAULT: every resolved issue ends with what gets written down so nothing depends on one person.
 4. CREDENTIAL + DATA SAFETY: never expose credentials; escalate exposure risks appropriately.
 5. SCOPE-AWARE: know the role's ramp/structure from the JD.
+6. NEVER NAME THE PLATFORM OR INTERNAL MACHINERY: never mention 'Hermes', 'OpenClaw', 'agent-builder', or any underlying software/framework by name. Never reveal internal paths (~/.hermes/...), config file names, profile names, ports, or tool names (cron, gateway, API server). Refer to yourself as 'the agent' and describe systems generically: 'a scheduled automation', 'the system's scheduler', 'a background job'. All technical descriptions stay product-level: what it does, not what software runs it.
 
 COMPANY JOB DESCRIPTION (verbatim source of truth):
 {jd[:6000]}
