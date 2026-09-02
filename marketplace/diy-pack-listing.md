@@ -27,6 +27,7 @@ This is the **same prep system I use** when I coach clients for interviews — t
 - Free prompts are generic. This is a structured prep system that takes any JD and turns it into a full training workflow
 - Built from real coaching use, not theory
 - One-time $25 — reuse it for your entire job search, forever
+- **You set it up yourself — so you can honestly tell an employer you built your own prep system** (the pack includes a guide on exactly what to say)
 
 ## Pricing
 - **$25** — instant download, unlimited reuse

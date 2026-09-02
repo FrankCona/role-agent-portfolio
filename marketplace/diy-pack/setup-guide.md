@@ -67,6 +67,11 @@ itself as your personal job-prep assistant. You can use it privately, or if you 
 employer or interviewer how you prepared, you can share it as your own preparation tool. The
 coach supports that: its output is your work product, not a vendor's.
 
+**What to say if an employer asks how you prepared:** see the included guide
+`how-to-talk-about-your-prep.md`. The short version: never claim you built the AI — claim how you
+used it. "I set up an AI prep system for my job search" is honest and strong, because you did
+the setup.
+
 ---
 
 ## Troubleshooting (2 minutes)
@@ -84,6 +89,8 @@ coach supports that: its output is your work product, not a vendor's.
 
 ## What this pack includes
 - `job-role-agent-skill.md` — the skill file (this is the engine)
+- `setup-guide.md` — this guide
+- `how-to-talk-about-your-prep.md` — what to say to an employer about how you prepared
 - `prompts/company-deep-dive.md` — one-shot company research prompt
 - `prompts/interview-drills.md` — one-shot drill generator
 - `prompts/scenario-practice.md` — one-shot scenario session
