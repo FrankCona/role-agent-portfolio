@@ -1,7 +1,7 @@
-# Setup Guide — Build Your Own Job Role Agent (about 20 minutes)
+# Setup Guide — Set Up Your Personal Job-Prep Coach (about 20 minutes)
 
 **Who this is for:** anyone who wants an AI interview-prep coach that knows the exact job,
-the company, and the hard questions — without paying for a custom build.
+the company, and the hard questions — without paying for a custom setup.
 
 **What you need:** access to a modern AI chat tool (ChatGPT, Claude, Gemini, or similar),
 the job descriptions you're applying to, and 20 minutes. No technical skills required.
@@ -59,6 +59,13 @@ This agent is built for **one job description**. When you apply to the next role
 3. Paste the new job description
 
 Same system, new role, ~5 minutes. It's yours forever — reuse it as many times as you want.
+
+## Presenting it as your own
+
+This coach is **yours** — it has no branding, no "made by" line, no developer name. It presents
+itself as your personal job-prep assistant. You can use it privately, or if you want to show an
+employer or interviewer how you prepared, you can share it as your own preparation tool. The
+coach supports that: its output is your work product, not a vendor's.
 
 ---
 

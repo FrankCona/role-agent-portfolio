@@ -5,12 +5,12 @@
 ---
 
 ## Catalog Title
-**Custom AI Job Role Agent — Built From Your Job Description. Interview Prep, Company Research & Scenario Drills.**
+**Custom AI Job-Prep Coach — Set Up From Your Job Description. Interview Prep, Company Research & Scenario Drills.**
 
 ## Overview (plain language, outcome first)
 Getting ready for a job? Don't prepare from a blank page.
 
-Send me **any job description** and I'll build you a **Job Role Agent** — a working AI assistant that knows the exact role, the company, and the hard questions before you walk in:
+Send me **any job description** and I'll set up your **Job-Prep Coach** — a working AI assistant that knows the exact role, the company, and the hard questions before you walk in:
 - Understands the role's duties, terminology, and what "day one" really looks like
 - Knows the company and its competitors so you sound like an insider
 - Drills you through interview questions and tough conversations until you're fluent
@@ -18,7 +18,7 @@ Send me **any job description** and I'll build you a **Job Role Agent** — a wo
 
 **Try it first — live demo:** https://demo.talktotv.app — paste any job posting and watch a working agent assemble in ~50 seconds. Free, no signup.
 
-**Not a canned prompt.** Each agent is built from YOUR job description, hosted for you, with nothing to install on your side.
+**Not a canned prompt.** Each coach is set up from YOUR job description, hosted for you, with nothing to install on your side.
 
 ## What I deliver
 - Live link to your agent (hosted + monitored, no setup on your side)

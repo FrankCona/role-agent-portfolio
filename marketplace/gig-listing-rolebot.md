@@ -6,14 +6,14 @@
 ---
 
 ## Gig Title (pick 1)
-- **A (primary):** AI Job Role Bot — Paste Any Job Posting, Get a Bot That Preps You for That Exact Job
-- **B:** Custom AI Interview Prep & Job Briefing Bot From Your Job Description
-- **C:** Job Post In → Fully Briefed, Scenario-Ready Bot Out
+- **A (primary):** AI Job-Prep Coach — Paste Any Job Posting, Get a Coach That Preps You for That Exact Job
+- **B:** Custom AI Interview Prep & Job Briefing Coach From Your Job Description
+- **C:** Job Post In → Fully Briefed, Scenario-Ready Coach Out
 
 ## Gig Description (plain language, outcome first)
-**The little AI that already knows the job, the company, and the hard questions — built from the job posting you're applying to.**
+**The little AI that already knows the job, the company, and the hard questions — set up from the job posting you're applying to.**
 
-Send me any job description. I'll build you a **Job Role Bot** that:
+Send me any job description. I'll set up your **Job Role Coach** that:
 - Knows the role inside out — duties, terminology, what they'll actually ask
 - Knows the company and its competitors — so you sound like an insider, not a guesser
 - Runs you through practice drills — interview questions, tough conversations, day-one moments
@@ -21,7 +21,7 @@ Send me any job description. I'll build you a **Job Role Bot** that:
 
 **Live proof — try it free:** https://demo.talktotv.app — paste any job posting and watch a working bot assemble in about 50 seconds.
 
-**Not a canned prompt.** Every bot is built from YOUR job description with its own identity, response rules, company knowledge, and training scenarios. You get a live link — nothing to install, nothing to figure out.
+**Not a canned prompt.** Every coach is set up from YOUR job description with its own identity, response rules, company knowledge, and training scenarios. You get a live link — nothing to install, nothing to figure out.
 
 **Perfect for:**
 - Job seekers who want to walk into interviews fluent and confident

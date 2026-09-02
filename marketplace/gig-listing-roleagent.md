@@ -6,14 +6,14 @@ Proof: https://demo.talktotv.app (live demo) + https://github.com/FrankCona/role
 ---
 
 ## Gig Title (pick 1)
-- **A (hero-line, primary):** I'll Build an AI Agent That Knows Your Dream Job, the Company & the Hard Questions — From Any Job Description
+- **A (hero-line, primary):** I'll Set Up Your Personal Job-Prep Coach — Knows Your Dream Job, the Company & the Hard Questions, From Any Job Description
 - **B (objective):** Custom AI Job Briefing & Interview Trainer Built From Your Job Posting
-- **C (short):** Paste Any Job Post → Get a Bot That Prepares You for That Exact Role
+- **C (short):** Paste Any Job Post → Get a Coach That Prepares You for That Exact Role
 
 ## Gig Description (plain language, outcome first)
 Getting ready for a job? Don't do it from a blank page.
 
-Send me **any job description** and I'll build you a **Job Role Agent** — a working AI assistant that:
+Send me **any job description** and I'll set up your **personal job-prep coach** — a working AI assistant that:
 - **Knows the exact role** — duties, terminology, what "day one" actually looks like
 - **Knows the company** — what they do, who their competitors are, what they care about
 - **Drills you** — interview questions, tough conversations, scenario practice until you walk in already fluent
@@ -21,7 +21,7 @@ Send me **any job description** and I'll build you a **Job Role Agent** — a wo
 
 **Try it first — live demo:** https://demo.talktotv.app — paste any job posting and watch a working bot assemble in about 50 seconds. No signup, free.
 
-**This is not a generic ChatGPT prompt.** Each agent is built from YOUR job description with its own identity, response rules, company knowledge, and training scenarios — then hosted for you, so you don't set up a thing.
+**This is not a generic ChatGPT prompt.** Each coach is set up from YOUR job description with its own identity, response rules, company knowledge, and training scenarios — then hosted for you, so you don't set up a thing.
 
 **Perfect for:**
 - Anyone actively applying who wants to walk in fluent, not nervous
@@ -31,7 +31,7 @@ Send me **any job description** and I'll build you a **Job Role Agent** — a wo
 
 ## How it works
 1. You send the job description (+ company link, optional).
-2. I build your Role Agent — identity, company context, scenario drills, templates.
+2. I set up your Job Role Agent — identity, company context, scenario drills, templates.
 3. You get a live link to chat with it, usually within days.
 
 ## Pricing (quantity ladder — pick the size that fits your search)
