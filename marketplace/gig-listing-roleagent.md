@@ -29,6 +29,14 @@ Send me **any job description** and I'll set up your **personal job-prep coach**
 - Career switchers who need to learn a new industry's language fast
 - Coaches and hiring managers who want repeatable prep for candidates
 
+## The Trojan horse angle (get your application noticed)
+
+This isn't just interview prep — it's a **Trojan horse to get your application pushed to the
+top.** The coach makes you fluent, and the included email template lets you send the hiring
+manager a short, proactive note: *"I built a custom AI prep system for the [Job Title] role at
+[Company Name]."* You demonstrate competence before day one, instead of waiting to be asked.
+Most applicants send a resume and wait; you show up already doing the work.
+
 ## How it works
 1. You send the job description (+ company link, optional).
 2. I set up your Job Role Agent — identity, company context, scenario drills, templates.

@@ -91,6 +91,7 @@ the setup.
 - `job-role-agent-skill.md` — the skill file (this is the engine)
 - `setup-guide.md` — this guide
 - `how-to-talk-about-your-prep.md` — what to say to an employer about how you prepared
+- `trojan-horse-email.md` — the proactive email template to get your application noticed
 - `prompts/company-deep-dive.md` — one-shot company research prompt
 - `prompts/interview-drills.md` — one-shot drill generator
 - `prompts/scenario-practice.md` — one-shot scenario session
