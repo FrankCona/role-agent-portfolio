@@ -25,13 +25,11 @@ economics: ~95% margin, no inventory, instant delivery.
 
 ## Pricing (per market data)
 
-- **Starter** (skill + guide): **$15** (above the $9.99 skill median; below the
-  $19–29 productized-pack range per Whop/Printful 2026 data)
-- **Complete pack** (starter + prompts + video walkthrough + template JD library):
-  **$29**
-- **A/B test:** $19 flat (the mid-point top sellers use for entry tiers, per
-  Fiverr automation gig analysis — Level 2 sellers convert $20 entry → $60–$500
-  orders through gig packages)
+- **Anchor: $25** (Frank decision, 2026-09-02) — above the $9.99 agent-skill
+  median, below the $25–$75 toolkit band where these packs live per Whop/Printful
+  2026 data; leaves promo headroom to $20 / $15.
+- **A/B:** $25 flat vs $29 "complete pack" (adds video walkthrough + template JD
+  library) — market data says editable/complete bundles command 20–40% more.
 
 ## Platform + fees (2026 live data)
 
