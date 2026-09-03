@@ -3,42 +3,50 @@
 (Persona 1 — job seeker). Source: `jd-bot-gig-package.md`, `roleagent-rolebot-positioning.md`.
 Proof: https://demo.talktotv.app (live demo) + https://github.com/FrankCona/role-agent-portfolio.
 
+**FRAMING (Frank, 2026-09-02, HARD):** The product is a TROJAN HORSE, NOT a job coach.
+The buyer's intent: show a prospective employer "look what I built — my thinking, my
+proactiveness, my process." The employer sees commitment and initiative BEFORE day one.
+Interview prep / scenario training is a FEATURE inside the agent, never the headline.
+Copy leads with the employer-facing demonstration; coach language stays buried.
+
 ---
 
 ## Gig Title (pick 1)
-- **A (hero-line, primary):** I'll Set Up Your Personal Job-Prep Coach — Knows Your Dream Job, the Company & the Hard Questions, From Any Job Description
-- **B (objective):** Custom AI Job Briefing & Interview Trainer Built From Your Job Posting
-- **C (short):** Paste Any Job Post → Get a Coach That Prepares You for That Exact Role
 
-## Gig Description (plain language, outcome first)
-Getting ready for a job? Don't do it from a blank page.
+- **Primary — Custom Live Role Agent From Your Job Posting + Resume — Stand Out Before the Interview**
 
-Send me **any job description** and I'll set up your **personal job-prep coach** — a working AI assistant that:
-- **Knows the exact role** — duties, terminology, what "day one" actually looks like
-- **Knows the company** — what they do, who their competitors are, what they care about
-- **Drills you** — interview questions, tough conversations, scenario practice until you walk in already fluent
-- **Stays with you after the offer** — onboarding briefings and role support
+### Title Pool — other good hooks for other uses
 
-**Try it first — live demo:** https://demo.talktotv.app — paste any job posting and watch a working bot assemble in about 50 seconds. No signup, free.
+- **Option 1:** I'll Build a Live Role Agent Employers Can Talk To — Before the Interview
+- **Option 3:** Live Role Agent Employers Can Ask Anything — Proof You're Already Working the Role
+- **Option 4:** Custom Live Role Agent From Your Job Posting + Resume — Stand Out Before the Interview
 
-**This is not a generic ChatGPT prompt.** Each coach is set up from YOUR job description with its own identity, response rules, company knowledge, and training scenarios — then hosted for you, so you don't set up a thing.
+## Gig Description (paste-ready, <1200 chars — VERIFIED 2026-09-02, resume required everywhere)
 
-**Perfect for:**
-- Anyone actively applying who wants to walk in fluent, not nervous
-- Second-round / final-round interviews where the real questions are company-specific
-- Career switchers who need to learn a new industry's language fast
-- Coaches and hiring managers who want repeatable prep for candidates
+Most applicants send a resume and wait.
 
-## The Trojan horse angle (get your application noticed)
+You'll send something they've never seen.
+I turn any job description + your resume into a live Role Agent — a working AI system built from your posting, your experience, and deep research on the company. It absorbs how the company talks, what it believes, how its leaders operate, and what day one really looks like.
+You get a live link the hiring manager can open and actually talk to. They can ask it questions and explore how you would approach real situations based on your experience. That's not a static document — it's a living demonstration of initiative and thinking, before the interview even starts.
+It also preps you: interview drills, hard questions, and role-specific scenarios until you walk in fluent.
 
-This isn't just interview prep — it's a **Trojan horse to get your application pushed to the
-top.** The coach makes you fluent, and the included email template lets you send the hiring
-manager a short, proactive note: *"I built a custom AI prep system for the [Job Title] role at
-[Company Name]."* You demonstrate competence before day one, instead of waiting to be asked.
-Most applicants send a resume and wait; you show up already doing the work.
+What's included:
+• Custom live Role Agent from your job posting + resume + company research
+• Interactive demo link the employer can chat with
+• The exact proactive note that gets them to open it
+• Built-in interview and scenario training
+
+Send your job posting and resume. Get the agent that shows them how you work.
+
+## The intent (why this framing)
+- NOT "get coached" — that's a feature. The buyer wants the employer to think: "This
+  person actually took the time to build an AI agent that trains and walks through the
+  process — look how committed they already are."
+- Prep makes the applicant fluent when the employer replies — it supports the play,
+  it isn't the play.
 
 ## How it works
-1. You send the job description (+ company link, optional).
+1. You send the job description + your resume.
 2. I set up your Job Role Agent — identity, company context, scenario drills, templates.
 3. You get a live link to chat with it, usually within days.
 
@@ -62,7 +70,7 @@ Most applicants send a resume and wait; you show up already doing the work.
 - Full-stack: hosting, automation, integrations — the technical part is invisible to you
 
 ---
-*Keyword-loaded for marketplace search: job description AI, interview prep bot, role training,
-company research, scenario trainer, job search assistant, AI resume companion.*
+*Keyword-loaded for marketplace search: AI agent, job application, interview prep bot,
+role training, company research, scenario trainer, job search assistant, AI resume companion.*
 
-*Last updated: 2026-09-02. Drafted from strategy + market research — pending Frank review. Not published.*
+*Last updated: 2026-09-02. Reframed Trojan-horse-first per Frank. Not published.*
