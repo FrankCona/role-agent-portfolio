@@ -8,7 +8,10 @@ from your own JD" capability.
 
 Endpoints:
   GET  /          -> build form + status
-  POST /build     -> {company, role, jd_text} -> runs builder -> returns result JSON
+  POST /build     -> {company, role, jd_text, company_research?, resume_text?} -> runs builder -> returns result JSON
+                     company_research OPTIONAL (ADDED 2026-08-30); resume_text OPTIONAL
+                     (ADDED 2026-09-02) — candidate experience layer for employer
+                     interrogation, never persisted server-side.
 
 Security: bound to 127.0.0.1 only; exposed via Caddy on the demo port.
 A simple shared token gate is included (builder_access_key).
@@ -193,6 +196,7 @@ class Handler(BaseHTTPRequestHandler):
         role = (payload.get("role") or "").strip()
         jd_text = (payload.get("jd_text") or "").strip()
         company_research = (payload.get("company_research") or "").strip()  # OPTIONAL (ADDED 2026-08-30)
+        resume_text = (payload.get("resume_text") or "").strip()  # OPTIONAL (ADDED 2026-09-02)
 
         if not company or not role or not jd_text:
             self._json({"status": "error", "error": "company, role, jd_text required"}, 400)
@@ -220,10 +224,30 @@ class Handler(BaseHTTPRequestHandler):
             f.write(jd_text)
             jd_path = f.name
 
+        # OPTIONAL: write resume to a temp file (never persisted to RESEARCH_DIR —
+        # resumes are per-build private data, unlike reusable company research).
+        # Passed to the builder as argv[5]; absent = byte-identical build path.
+        # (ADDED 2026-09-02)
+        resume_path = None
+        if resume_text:
+            try:
+                with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False) as f:
+                    f.write(resume_text)
+                    resume_path = f.name
+            except Exception as e:
+                self._json({"status": "error", "error": f"could not save resume: {e}"}, 500)
+                try:
+                    os.unlink(jd_path)
+                except Exception:
+                    pass
+                return
+
         try:
             cmd = ["python3", BUILDER, role, company, jd_path]
             if research_path:
                 cmd.append(research_path)
+            if resume_path:
+                cmd.append(resume_path)
             proc = subprocess.run(
                 cmd,
                 capture_output=True, text=True, timeout=120
@@ -257,6 +281,11 @@ class Handler(BaseHTTPRequestHandler):
                 os.unlink(jd_path)
             except Exception:
                 pass
+            if resume_path:
+                try:
+                    os.unlink(resume_path)
+                except Exception:
+                    pass
 
     def _json(self, obj, code=200):
         body = json.dumps(obj).encode()

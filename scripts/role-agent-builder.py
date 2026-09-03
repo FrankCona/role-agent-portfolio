@@ -11,7 +11,13 @@ config -> API server env -> gateway start -> live chat response. This
 script automates that exact chain.
 
 USAGE:
-  python3 role-agent-builder.py "Role Name" "Company Name" "<job description text>"
+  python3 role-agent-builder.py "Role Name" "Company Name" "<job description file>" \
+      ["company research file"] ["resume file"]
+
+  Optional arg 4: company leadership/philosophy research file (or auto-discovered
+    from RESEARCH_DIR/<profile>.md) — ADDED 2026-08-30.
+  Optional arg 5: applicant resume/background file — grounded candidate-experience
+    layer for employer interrogation; absent = byte-identical output. ADDED 2026-09-02.
 """
 
 import json
@@ -144,6 +150,30 @@ COMPANY LEADERSHIP & PHILOSOPHY (verified research — official sources only):
 {research_text[:4000]}
 """
             print(f"[2/6] Injected company leadership/philosophy research ({len(research_text)} chars)")
+
+    # OPTIONAL: inject the applicant's real resume/background so the agent can
+    # answer employer follow-up questions ("how would YOU handle this situation?")
+    # grounded in the candidate's actual record — never invented experience.
+    # Pure addition — when no resume file is supplied (explicit 5th CLI arg,
+    # argv[5]) the SOUL is byte-identical to the pre-resume builder. Mirrors the
+    # research injection above exactly: appended after existing sections, capped
+    # at 4000 chars. ADDED 2026-09-02. No auto-discovery: resumes are per-build.
+    resume_text = ""
+    resume_path = None
+    if len(sys.argv) >= 6 and os.path.isfile(sys.argv[5].strip()):
+        resume_path = sys.argv[5].strip()
+    if resume_path:
+        with open(resume_path) as f:
+            resume_text = f.read().strip()
+        if resume_text:
+            soul += f"""
+
+CANDIDATE EXPERIENCE (from the applicant's resume — the real person this agent represents):
+{resume_text[:4000]}
+
+SITUATIONAL-ANSWER RULE: when asked how the applicant would handle a real situation or scenario, answer ONLY from the experience above. Never invent, exaggerate, or imply experience not in this record. If the record does not cover it, say so directly and describe how the applicant would approach it from their closest related experience — clearly framed as an approach, not proven experience.
+"""
+            print(f"[2/6] Injected candidate experience from resume ({len(resume_text)} chars)")
 
     with open(os.path.join(PROFILES_DIR, profile, "SOUL.md"), "w") as f:
         f.write(soul)
