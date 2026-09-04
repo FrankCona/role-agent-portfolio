@@ -1,3 +1,8 @@
+> **STATUS 2026-09-04:** Gig 1 CREATED on Fiverr (frankcona686) — title/desc/images/packages accepted.
+> **BLOCKED:** phone verification failed (account issue) — Fiverr support ticket open. Then: identity verify + W-9 → publish Gig 1 → create Gig 2 (DIY) → Upwork rollout (Role Agent mirror + white-label Hermes).
+> Kanban: job-hunt board, cards under Launch (t_734bd770): t_904402c4 (blocked phone), t_68e14128 (Gig 2 DIY), t_ee0a0832 (Upwork Role Agent), t_08a27f5c (Upwork white-label).
+> Fact store: 970 (Fiverr status), 971 (Upwork rollout plan).
+
 # FIVERR LAUNCH PACKAGE — paste-ready (2026-09-02)
 **Status: READY TO PASTE — requires Fiverr account (hard gate: Frank's credentials) + human
 clear of Fiverr bot wall (PerimeterX).** Everything below is final copy. Follow in order.
