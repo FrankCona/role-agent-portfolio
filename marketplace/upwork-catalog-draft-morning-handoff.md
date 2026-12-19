@@ -2,7 +2,7 @@
 
 **Draft saved:** Yes — Project ID `2097178753817702072`  
 **Current step:** Pricing (Step 2 of 6)  
-**Status:** Overview complete. Nothing submitted or live.  
+**Status (2026-09-09 UPDATE):** Upwork profile COMPLETE + LIVE (wizard done, picture up). NO catalog services loaded yet — this Role Agent draft is at Step 2 and NOT submitted; DIY pack and Hermes white-label have NO Upwork listing yet (drafts on disk only). Kanban: t_ee0a0832 (Role Agent), t_5ee11e41 (DIY, NEW), t_08a27f5c (white-label Hermes).  
 
 ---
 
